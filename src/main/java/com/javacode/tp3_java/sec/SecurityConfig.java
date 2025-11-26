@@ -49,14 +49,21 @@ public class SecurityConfig {
     }
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .formLogin(fl->fl.loginPage("/login").permitAll())
-                .csrf(Customizer.withDefaults())
-                //.authorizeHttpRequests(ar->ar.requestMatchers("/user/**").hasRole("USER"))
-                //.authorizeHttpRequests(ar->ar.requestMatchers("/admin/**").hasRole("ADMIN"))
-                .authorizeHttpRequests(ar->ar.requestMatchers("/public/**","/webjars/**").permitAll())
-                .authorizeHttpRequests(ar->ar.anyRequest().authenticated())
-                .exceptionHandling(eh->eh.accessDeniedPage("/notAuthorized"))
-                .build();
+        http
+                // autoriser la console H2
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/h2-console/**").permitAll()
+                        .requestMatchers("/public/**", "/webjars/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(fl -> fl.loginPage("/login").permitAll())
+                // désactiver CSRF pour H2 console
+                .csrf(csrf -> csrf.disable())
+                // autoriser l'affichage dans iframe pour H2 console
+                .headers(headers -> headers.frameOptions(frame -> frame.disable()))
+                .exceptionHandling(eh -> eh.accessDeniedPage("/notAuthorized"));
+
+        return http.build();
     }
+
 }
