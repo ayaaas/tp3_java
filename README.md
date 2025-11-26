@@ -13,7 +13,7 @@ Cette application illustre une implémentation simple mais complète d’un syst
 
 Ce rapport explique la logique du code, la configuration de la sécurité, les entités, les contrôleurs et l’interface.
 
----
+
 
 ## Structure Générale du Projet
 
@@ -32,7 +32,7 @@ src/
  └── main/resources/
         ├── templates/ (Thymeleaf)
         └── application.properties
-
+```
 Entité:
 L’entité Product représente un produit et inclut des contraintes de validation
 @Entity → Hibernate va créer une table PRODUCT
