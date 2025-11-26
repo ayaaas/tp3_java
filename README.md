@@ -1,25 +1,23 @@
-Rapport Technique – Application Spring Boot : Gestion des Produits + Sécurité (TP3)
-Introduction:
+# Rapport Technique – Application Spring Boot : Gestion des Produits + Sécurité (TP3)
 
+## Introduction
 Cette application illustre une implémentation simple mais complète d’un système de gestion des produits avec :
 
-Interface web basée sur Thymeleaf + Bootstrap
-
-Persistance avec Spring Data JPA
-
-Base embarquée H2 Database
-
-Sécurisation avec Spring Security (3 utilisateurs : user1, user2, admin)
-
-Gestion des rôles via @PreAuthorize
-
-Accès à la console H2 totalement autorisé
-
-Navigation dynamique et affichage conditionnel avec les balises Spring Security dans Thymeleaf
+- Interface web basée sur **Thymeleaf** + **Bootstrap**
+- Persistance avec **Spring Data JPA**
+- Base embarquée **H2 Database**
+- Sécurisation avec **Spring Security** (3 utilisateurs : `user1`, `user2`, `admin`)
+- Gestion des rôles via `@PreAuthorize`
+- Accès à la console H2 totalement autorisé
+- Navigation dynamique et affichage conditionnel avec les balises Spring Security dans Thymeleaf
 
 Ce rapport explique la logique du code, la configuration de la sécurité, les entités, les contrôleurs et l’interface.
 
-Structure générale du projet:
+---
+
+## Structure Générale du Projet
+
+```text
 src/
  ├── main/java/com.javacode.tp3_java
  │      ├── entities/
@@ -33,7 +31,8 @@ src/
  │      └── Tp3JavaApplication.java
  └── main/resources/
         ├── templates/ (Thymeleaf)
-        ├── application.properties
+        └── application.properties
+
 Entité:
 L’entité Product représente un produit et inclut des contraintes de validation
 @Entity → Hibernate va créer une table PRODUCT
